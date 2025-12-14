@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dipan Das | Digital Alchemist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE VARIABLES (PURE GREY/WHITE THEME) --- */
+        :root {
+            /* Primary Text - Dark Slate */
+            --text-main: #2d3436; 
+            --text-muted: #636e72; 
+            
+            /* The "Frost" Palette - STRICTLY GREY/WHITE */
+            --glass-bg: rgba(255, 255, 255, 0.45); /* High transparency white */
+            --glass-border: rgba(0, 0, 0, 0.12); /* Subtle Grey Border */
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.05); /* Soft grey shadow */
+            --accent-grey: #b2bec3;
+            --active-grey: #2d3436;
+
+            /* To-Do App Colors */
+            --status-red: #e17055; 
+            --status-green: #00b894; 
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            background-color: #f5f6fa; 
+            min-height: 100vh;
+            overflow-x: hidden; 
+            overflow-y: auto; 
+        }
+
+        /* --- 2. BACKGROUND (White/Grey Tech Grid) --- */
+        .tech-bg-gradient {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #f5f6fa 0%, #dcdde1 100%);
+            z-index: -3;
+        }
+        .tech-bg-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px; z-index: -2; pointer-events: none;
+        }
+
+        /* --- 3. DASHBOARD LAYOUT --- */
+        .dashboard-container {
+            display: grid; grid-template-columns: 2.4fr 1fr; grid-template-rows: auto auto 1fr; 
+            gap: 25px; padding: 40px; max-width: 1500px; margin: 0 auto; min-height: 100vh;
+        }
+
+        /* --- 4. GLASS PANEL STYLING --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--glass-shadow);
+            display: flex; flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-panel:hover { 
+            transform: translateY(-3px); 
+            border-color: rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        h2 { 
+            font-size: 1.1rem; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 2px;
+            display: flex; align-items: center; gap: 10px; 
+            border-bottom: 1px solid rgba(0,0,0,0.1); 
+            padding-bottom: 8px; font-weight: 700; color: var(--text-main);
+        }
+        h2 i { color: var(--text-muted); }
+        p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; font-weight: 400; }
+
+        /* --- SECTIONS --- */
+        .area-header { grid-column: 1 / 2; border-left: 5px solid var(--active-grey); }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-text { flex: 1; }
+        .header-text h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 5px; color: var(--text-main); letter-spacing: -1px;}
+        .header-text .subtitle { color: var(--text-muted); font-weight: 600; font-size: 1.1rem; }
+
+        /* Avatar Style */
+        .avatar {
+            width: 100px; height: 100px;
+            border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--active-grey);
+            margin-left: 20px; box-shadow: var(--glass-shadow);
+        }
+        
+        .social-icons { margin-top: 15px; }
+        .social-icons a { 
+            color: var(--text-main); font-size: 1.4rem; margin-right: 20px; transition: 0.3s; 
+            background: rgba(0,0,0,0.05); padding: 8px; border-radius: 50%; display: inline-flex; 
+            justify-content: center; align-items: center; width: 40px; height: 40px; text-decoration: none; cursor: pointer;
+        }
+        .social-icons a:hover { color: #fff; background: var(--active-grey); transform: scale(1.1); }
+
+        .area-about { grid-column: 1 / 2; }
+        .area-projects { grid-column: 1 / 2; min-height: 300px; }
+        .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 15px; flex-grow: 1; }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.5); 
+            border: 1px solid var(--glass-border);
+            padding: 20px; border-radius: 8px; transition: 0.3s;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .project-card:hover { 
+            background: #fff; border-color: var(--active-grey);
+            transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+        .project-card h4 { color: var(--text-main); font-size: 1rem; margin-bottom: 8px; font-weight: 700;}
+        
+        .btn-sm {
+            margin-top: auto; display: inline-block; font-size: 0.85rem; text-decoration: none; 
+            color: var(--text-main); padding-top: 10px; font-weight: 700; background: none; 
+            border: none; text-align: left; font-family: inherit; cursor: pointer; opacity: 0.8;
+        }
+        .btn-sm:hover { text-decoration: underline; opacity: 1; }
+
+        /* Right Column */
+        .right-column { grid-column: 2 / 3; grid-row: 1 / 4; display: flex; flex-direction: column; gap: 25px; }
+        .area-list { flex: 1; overflow: hidden; }
+        .list-item { padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .list-item h4 { font-size: 0.95rem; margin-bottom: 2px; color: var(--text-main); font-weight: 600; }
+        .list-item small { color: var(--text-muted); font-size: 0.75rem; letter-spacing: 0.5px; }
+
+        .area-contact { flex: 1.2; transition: 0.5s; }
+        /* Highlight Animation */
+        @keyframes highlight-glow {
+            0% { box-shadow: 0 0 0 rgba(0,0,0,0); border-color: var(--glass-border); }
+            50% { box-shadow: 0 0 25px rgba(45, 52, 54, 0.2); border-color: var(--active-grey); transform: scale(1.02); }
+            100% { box-shadow: 0 0 0 rgba(0,0,0,0); border-color: var(--glass-border); transform: scale(1); }
+        }
+        .highlight-active { animation: highlight-glow 1.5s ease-in-out; }
+
+        .area-contact form { display: flex; flex-direction: column; gap: 15px; height: 100%; }
+        .area-contact input, .area-contact textarea {
+            background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.1);
+            color: var(--text-main); padding: 12px; border-radius: 6px; font-family: inherit; font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .area-contact input:focus, .area-contact textarea:focus { 
+            outline: none; border-color: var(--active-grey); background: #fff;
+        }
+        .btn-submit {
+            background: var(--active-grey); color: #fff; border: none; 
+            padding: 12px; font-weight: 600; cursor: pointer; text-transform: uppercase;
+            border-radius: 6px; margin-top: auto; transition: 0.3s;
+        }
+        .btn-submit:hover { transform: translateY(-2px); background: #000; }
+
+        /* --- 5. MODAL SYSTEM (Clean White) --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(5px);
+            z-index: 1000; display: none; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+
+        .modal-content {
+            background: #fff; border: 1px solid var(--glass-border);
+            width: 90%; max-width: 600px; padding: 30px;
+            border-radius: 12px; position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transform: scale(0.95); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 15px; margin-bottom: 20px; }
+        .modal-header h3 { color: var(--text-main); font-size: 1.5rem; margin: 0; font-weight: 700; }
+        .close-btn { background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
+        .close-btn:hover { color: #000; transform: rotate(90deg); }
+        
+        .modal-body h4 { color: var(--text-main); margin-top: 15px; margin-bottom: 5px; font-size: 1.1rem; }
+        .tech-tag {
+            display: inline-block; background: #f1f2f6; 
+            color: var(--text-main); padding: 4px 10px; border-radius: 20px; 
+            font-size: 0.8rem; margin-right: 5px; margin-bottom: 5px; border: 1px solid #dcdde1;
+            font-weight: 500;
+        }
+
+        /* --- 6. TO-DO APP MODAL --- */
+        .todo-app-container {
+            background: #fff url('bleach.jpg') no-repeat center center;
+            background-size: cover;
+            width: 100%; max-width: 550px; border-radius: 20px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.4); 
+            border: 4px solid #fff;
+            overflow: hidden; position: relative; transform: scale(0.9); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .todo-app-container { transform: scale(1); }
+
+        .todo-inner-overlay { 
+            background: rgba(255, 255, 255, 0.75); 
+            padding: 2rem; width: 100%; height: 100%; 
+            backdrop-filter: blur(10px); 
+        }
+
+        .todo-welcome { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-align: center; }
+        .todo-user-info { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+        
+        .todo-input-group label { color: var(--text-main); font-size: 0.85rem; font-weight:600; display: block; margin-bottom: 5px; }
+        .todo-input-group input, .todo-input-group select {
+            width: 100%; padding: 10px; border-radius: 8px; 
+            background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.1);
+            color: var(--text-main); font-family: inherit; margin-bottom: 10px;
+        }
+        
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
+        .stat-card { background: #fff; padding: 10px; border-radius: 8px; text-align: center; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .stat-num { font-weight: 800; font-size: 1.2rem; display: block; color: var(--text-main); }
+        .stat-txt { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600;}
+
+        .todo-list-ul { list-style: none; max-height: 250px; overflow-y: auto; margin-top: 15px; }
+        .todo-li {
+            background: rgba(255,255,255,0.9); margin-bottom: 8px; padding: 12px; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--text-muted);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); color: var(--text-main);
+        }
+        .todo-li:hover { transform: translateX(3px); background: #fff; }
+        .todo-li.completed { opacity: 0.6; text-decoration: line-through; border-left-color: #aaa; background: rgba(0,0,0,0.02); }
+        
+        .priority-badge { font-size: 0.65rem; padding: 3px 6px; border-radius: 4px; margin-left: 5px; text-transform: uppercase; font-weight: 700; color: #fff; background: var(--text-muted); }
+        .todo-action-btn { background: none; border: none; color: var(--status-red); cursor: pointer; font-size: 1rem; }
+        .hidden-el { display: none !important; }
+
+        /* --- 7. AI DASHBOARD (Grey Theme) --- */
+        .ai-dashboard-container {
+            background: #fff; border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1); width: 90%; max-width: 600px; border-radius: 12px; padding: 25px;
+            position: relative; transform: scale(0.95); transition: transform 0.3s ease;
+        }
+        .ai-header h3 { color: var(--text-main); font-weight: 800; }
+        .ai-stat-box { background: #f8f9fa; border: 1px solid #eee; padding: 15px; text-align: center; border-radius: 8px; }
+        .ai-value { font-size: 1.4rem; color: var(--text-main); font-weight: 700; font-family: 'Poppins', sans-serif; }
+        .ai-graph-container { height: 150px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        .ai-bar { background: linear-gradient(to top, #b2bec3, #636e72); width: 100%; border-radius: 4px 4px 0 0; opacity: 1; }
+        .ai-console { background: #2d3436; padding: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+
+        @media (max-width: 1024px) {
+            .dashboard-container { display: flex; flex-direction: column; padding: 20px; height: auto; }
+            .project-grid { grid-template-columns: 1fr; } 
+            .right-column { display: contents; } 
+            .todo-app-container { width: 95%; }
+            .header-content { flex-direction: column; text-align: center; }
+            .avatar { margin-left: 0; margin-bottom: 15px; }
+            .social-icons { justify-content: center; display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tech-bg-gradient"></div>
+    <div class="tech-bg-grid"></div>
+
+    <div class="dashboard-container">
+
+        <section class="glass-panel area-header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>Dipan Das</h1>
+                    <p class="subtitle">Frontend Developer | Digital Alchemist</p>
+                    <div class="social-icons">
+                        <a href="https://github.com/rafaeldian99-cloud50" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/dipan-das-7bb1202b6/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/RafaelDian50" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#contact" onclick="highlightContact()" title="Contact Me"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <img src="dipan.jpg" alt="Dipan Das Avatar" class="avatar">
+            </div>
+        </section>
+
+        <section class="glass-panel area-about">
+            <h2>About Me</h2>
+            <p>I am a second-year B.Tech CSE student passionate about building interactive web experiences and game-inspired interfaces. I specialize in turning creative concepts into functional code using modern web technologies.</p>
+        </section>
+
+        <section class="glass-panel area-projects">
+            <h2><i class="fas fa-code-branch"></i> My Projects</h2>
+            <div class="project-grid">
+                
+                <div class="project-card">
+                    <div>
+                        <h4>Smart Text Editor</h4>
+                        <p>A logic-heavy text tool featuring Undo/Redo functionality using Stack data structures.</p>
+                    </div>
+                    <button onclick="openModal('project-modal')" class="btn-sm">
+                        View Logic <i class="fas fa-code"></i>
+                    </button>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <h4>Interactive To-Do List</h4>
+                        <p>A smart task tracking app with local storage, priority tags, and due date reminders.</p>
+                    </div>
+                    <button onclick="openModal('todo-modal')" class="btn-sm">
+                        Live Demo <i class="fas fa-play-circle"></i>
+                    </button>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <h4>AI Analytics Hub</h4>
+                        <p>Interface design for AI attendance and analytics systems with dynamic data simulation.</p>
+                    </div>
+                    <button onclick="openModal('ai-modal')" class="btn-sm">
+                        Launch Dashboard <i class="fas fa-chart-line"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="right-column">
+            <section class="glass-panel area-list">
+                <h2><i class="fas fa-bolt"></i> Skills</h2>
+                <div class="list-item"><h4>JavaScript (ES6+)</h4><small>Advanced DOM Manipulation</small></div>
+                <div class="list-item"><h4>Data Structures</h4><small>Stacks & Queues Implementation</small></div>
+                <div class="list-item"><h4>UI/UX Design</h4><small>Figma & CSS Animations</small></div>
+            </section>
+
+            <section class="glass-panel area-contact" id="contact">
+                <h2><i class="fas fa-paper-plane"></i> Contact</h2>
+                <form action="https://formspree.io/f/mrbwkzda" method="POST">
+                    <input type="text" name="name" placeholder="Name" required>
+                    <input type="email" name="_replyto" placeholder="Email" required>
+                    <textarea name="message" rows="3" placeholder="Message..." required></textarea>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Smart Text Editor</h3><button class="close-btn" onclick="closeModal('project-modal')">&times;</button></div>
+            <div class="modal-body">
+                <p>A lightweight text editor built to demonstrate implementation of <strong>Data Structures</strong> in real-world scenarios.</p>
+                <h4><i class="fas fa-microchip"></i> The Logic (Undo/Redo):</h4>
+                <p>Instead of using built-in browser history, I implemented the logic manually using two separate arrays (Stacks) to manage state.</p>
+                <h4><i class="fas fa-layer-group"></i> Tech Stack:</h4>
+                <div style="margin-top: 5px;"><span class="tech-tag">JavaScript</span><span class="tech-tag">DSA (Stacks)</span><span class="tech-tag">HTML5</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="todo-modal">
+        <div class="todo-app-container">
+            <div class="todo-inner-overlay">
+                <div style="text-align: right; margin-bottom: 10px;"><button onclick="closeModal('todo-modal')" style="background:none; border:none; color:var(--text-main); font-size:1.2rem; cursor:pointer;">&times; Close App</button></div>
+                <div id="todo-login-view">
+                    <h2 class="todo-welcome">App Login</h2><p class="todo-user-info">Enter details to access your dashboard</p>
+                    <form id="todo-login-form">
+                        <div class="todo-input-group"><label>Username</label><input type="text" id="t-user" required placeholder="Enter Name"></div>
+                        <div class="todo-input-group"><label>Gender</label><select id="t-gender" required><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+                        <div class="todo-input-group"><label>DOB</label><input type="date" id="t-dob" required></div>
+                        <button type="submit" class="btn-submit" style="width:100%; margin-top:10px;">Enter Dashboard</button>
+                    </form>
+                </div>
+                <div id="todo-dash-view" class="hidden-el">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                        <div><h3 id="t-welcome-name" style="color:var(--text-main); font-size:1.2rem; font-weight:700;">Hello</h3><small id="t-details" style="color:var(--text-muted); font-size:0.75rem;"></small></div>
+                        <button onclick="todoLogout()" style="background:#dfe6e9; color:var(--text-main); border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.8rem; font-weight:600;">Logout</button>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-card"><span class="stat-num" id="st-total">0</span><span class="stat-txt">Total</span></div>
+                        <div class="stat-card"><span class="stat-num" style="color:var(--status-green);" id="st-done">0</span><span class="stat-txt">Done</span></div>
+                        <div class="stat-card"><span class="stat-num" style="color:var(--status-red);" id="st-pending">0</span><span class="stat-txt">Pending</span></div>
+                    </div>
+                    <form id="todo-add-form" style="display:grid; grid-template-columns: 1fr auto; gap:5px; margin-bottom:10px;">
+                        <input type="text" id="t-task-in" placeholder="New Task..." required style="width:100%; padding:8px; border-radius:4px;">
+                        <select id="t-priority" style="padding:8px; border-radius:4px;">
+                            <option value="Low">Low</option><option value="Medium" selected>Med</option><option value="High">High</option>
+                        </select>
+                    </form>
+                    <div style="display:flex; gap:5px; margin-bottom:10px;">
+                        <input type="datetime-local" id="t-time" style="flex:1; padding:8px; border-radius:4px;">
+                        <button onclick="document.getElementById('todo-add-form').requestSubmit()" class="btn-submit" style="padding:8px 15px; margin:0;">Add</button>
+                    </div>
+                    <input type="text" id="t-search" placeholder="Filter tasks..." style="width:100%; padding:8px; border-radius:4px; margin-bottom:5px;">
+                    <ul class="todo-list-ul" id="t-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="ai-modal">
+        <div class="ai-dashboard-container">
+            <div class="ai-header">
+                <div><h3><i class="fas fa-brain"></i> NEURAL ANALYTICS</h3><small style="color:var(--text-muted);">SYSTEM STATUS: ONLINE</small></div>
+                <button class="close-btn" onclick="closeModal('ai-modal')">&times;</button>
+            </div>
+            <div class="ai-screen">
+                <div class="ai-stats-row">
+                    <div class="ai-stat-box"><span class="ai-label">ATTENDANCE RATE</span><span class="ai-value" id="ai-att-rate">87%</span></div>
+                    <div class="ai-stat-box"><span class="ai-label">CONFIDENCE SCORE</span><span class="ai-value" id="ai-conf-score">92%</span></div>
+                    <div class="ai-stat-box"><span class="ai-label">ACTIVE NODES</span><span class="ai-value" id="ai-nodes">412</span></div>
+                </div>
+                <div class="ai-graph-container">
+                    <div class="ai-bar-group"><div class="ai-bar" id="bar-1" style="height: 50%;"></div><small>Mon</small></div>
+                    <div class="ai-bar-group"><div class="ai-bar" id="bar-2" style="height: 70%;"></div><small>Tue</small></div>
+                    <div class="ai-bar-group"><div class="ai-bar" id="bar-3" style="height: 40%;"></div><small>Wed</small></div>
+                    <div class="ai-bar-group"><div class="ai-bar" id="bar-4" style="height: 85%;"></div><small>Thu</small></div>
+                    <div class="ai-bar-group"><div class="ai-bar" id="bar-5" style="height: 60%;"></div><small>Fri</small></div>
+                </div>
+                <div class="ai-console">
+                    <p class="ai-log" id="ai-log-text" style="color:#b2bec3;">> Waiting for input stream...</p>
+                    <button onclick="simulateAIData()" class="btn-submit" style="margin:0; width:auto; padding: 8px 20px;">
+                        <i class="fas fa-sync"></i> SIMULATE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+        });
+
+        // HIGHLIGHT FUNCTION
+        function highlightContact() {
+            const cs = document.getElementById('contact');
+            cs.classList.remove('highlight-active');
+            void cs.offsetWidth;
+            cs.classList.add('highlight-active');
+        }
+
+        // TO-DO LOGIC
+        let tasks = []; let currentUser = null; let notificationInterval = null;
+        const loginView = document.getElementById('todo-login-view');
+        const dashView = document.getElementById('todo-dash-view');
+        const tList = document.getElementById('t-list');
+
+        document.getElementById('todo-login-form').onsubmit = (e) => {
+            e.preventDefault();
+            const u = document.getElementById('t-user').value;
+            const g = document.getElementById('t-gender').value;
+            const d = document.getElementById('t-dob').value;
+            currentUser = { name: u, gender: g, dob: d };
+            if("Notification" in window) Notification.requestPermission();
+            loginView.classList.add('hidden-el');
+            dashView.classList.remove('hidden-el');
+            document.getElementById('t-welcome-name').textContent = `Hi, ${u}`;
+            document.getElementById('t-details').textContent = `${g} • ${new Date(d).toLocaleDateString()}`;
+            loadTasks(); renderTasks(); startReminders();
+        };
+
+        window.todoLogout = () => {
+            clearInterval(notificationInterval); currentUser = null;
+            dashView.classList.add('hidden-el'); loginView.classList.remove('hidden-el');
+        };
+
+        document.getElementById('todo-add-form').onsubmit = (e) => {
+            e.preventDefault();
+            const txt = document.getElementById('t-task-in').value;
+            const pri = document.getElementById('t-priority').value;
+            const time = document.getElementById('t-time').value;
+            tasks.unshift({ id: Date.now(), text: txt, priority: pri, time: time || null, completed: false, notified: false });
+            saveTasks(); renderTasks();
+            document.getElementById('t-task-in').value = ""; document.getElementById('t-time').value = "";
+        };
+
+        function renderTasks(filterText = "") {
+            tList.innerHTML = "";
+            const filtered = tasks.filter(t => t.text.toLowerCase().includes(filterText.toLowerCase()));
+            document.getElementById('st-total').textContent = tasks.length;
+            document.getElementById('st-done').textContent = tasks.filter(t => t.completed).length;
+            document.getElementById('st-pending').textContent = tasks.filter(t => !t.completed).length;
+
+            if(filtered.length === 0) { tList.innerHTML = "<li style='color:#666; text-align:center;'>No tasks found.</li>"; return; }
+
+            filtered.forEach(t => {
+                const li = document.createElement('li');
+                li.className = `todo-li ${t.completed ? 'completed' : ''}`;
+                let timeStr = t.time ? `<small style='display:block; font-size:0.65rem; color:var(--text-muted);'>⏰ ${new Date(t.time).toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'})}</small>` : '';
+                li.innerHTML = `
+                    <div style="flex:1" onclick="toggleTask(${t.id})">
+                        <span style="font-weight:600;">${t.text}</span>
+                        <span class="priority-badge">${t.priority}</span>
+                        ${timeStr}
+                    </div>
+                    <button onclick="deleteTask(${t.id})" class="todo-action-btn"><i class="fas fa-trash"></i></button>
+                `;
+                tList.appendChild(li);
+            });
+        }
+
+        document.getElementById('t-search').addEventListener('input', (e) => renderTasks(e.target.value));
+        window.toggleTask = (id) => { const t = tasks.find(x => x.id === id); if(t) { t.completed = !t.completed; saveTasks(); renderTasks(); } };
+        window.deleteTask = (id) => { tasks = tasks.filter(x => x.id !== id); saveTasks(); renderTasks(); };
+        function saveTasks() { if(currentUser) localStorage.setItem(`todo_${currentUser.name}`, JSON.stringify(tasks)); }
+        function loadTasks() { if(currentUser) { const data = localStorage.getItem(`todo_${currentUser.name}`); tasks = data ? JSON.parse(data) : []; } }
+        function startReminders() {
+            if(notificationInterval) clearInterval(notificationInterval);
+            notificationInterval = setInterval(() => {
+                const now = new Date();
+                tasks.forEach(t => {
+                    if(!t.completed && t.time && !t.notified) {
+                        if(now >= new Date(t.time)) {
+                            new Notification(`Task Due: ${t.text}`); t.notified = true; saveTasks();
+                        }
+                    }
+                });
+            }, 10000);
+        }
+
+        // AI SIMULATION
+        function simulateAIData() {
+            const logText = document.getElementById('ai-log-text');
+            logText.innerText = "> Parsing incoming JSON stream...";
+            logText.style.color = "#2d3436";
+            setTimeout(() => {
+                const r1 = Math.floor(Math.random() * (99 - 70) + 70);
+                const r2 = Math.floor(Math.random() * (99 - 85) + 85);
+                const r3 = Math.floor(Math.random() * (500 - 300) + 300);
+                document.getElementById('ai-att-rate').innerText = r1 + "%";
+                document.getElementById('ai-conf-score').innerText = r2 + "%";
+                document.getElementById('ai-nodes').innerText = r3;
+                for(let i=1; i<=5; i++) {
+                    const h = Math.floor(Math.random() * (100 - 20) + 20);
+                    document.getElementById(`bar-${i}`).style.height = h + "%";
+                }
+                logText.innerText = "> Data refresh complete.";
+                logText.style.color = "#636e72";
+            }, 600);
+        }
+    </script>
+</body>
+</html>
